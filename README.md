@@ -646,13 +646,4 @@ Contributions welcome! Please read `CONTRIBUTING.md` first.
 
 ---
 
-## Support
-
-For questions or issues:
-- 📧 Email: support@molbot.ai
-- 💬 Discord: [Join our server](https://discord.gg/molbot)
-- 🐛 Issues: [GitHub Issues](https://github.com/yourorg/molbot/issues)
-
----
-
 **Built with ❤️ for learning and productivity**
