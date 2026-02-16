@@ -1,0 +1,202 @@
+# Molbot - Git Ignore Configuration
+# ==================================
+# This file specifies which files/directories should be ignored by Git.
+# We separate git-tracked files from runtime data for clean version control.
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# =============================================================================
+# ENVIRONMENT & SECRETS
+# =============================================================================
+
+# Environment variables (contains API keys!)
+config/.env
+.env
+.env.local
+.env.*.local
+
+# Secrets
+secrets/
+*.secret
+*.key
+*.pem
+
+# =============================================================================
+# DATA & DATABASES (Runtime data - not for git)
+# =============================================================================
+
+# Data directory (all runtime data)
+data/
+!data/.gitkeep
+
+# Vector database
+*.sqlite
+*.sqlite3
+*.db
+chromadb/
+
+# Session storage
+sessions/
+
+# Logs
+logs/
+*.log
+log/
+
+# =============================================================================
+# WHATSAPP
+# =============================================================================
+
+# WhatsApp session data (QR codes, auth tokens)
+whatsapp-session/
+*.session
+.wwebjs_auth/
+.wwebjs_cache/
+
+# =============================================================================
+# IDE & EDITOR
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+
+# =============================================================================
+# OS
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.nfs*
+
+# =============================================================================
+# TEMPORARY FILES
+# =============================================================================
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+
+# Downloaded files
+downloads/
+temp/
+tmp/
+
+# =============================================================================
+# PROJECT SPECIFIC
+# =============================================================================
+
+# Keep these empty directories tracked
+data/vector_db/*
+!data/vector_db/.gitkeep
+data/sessions/*
+!data/sessions/.gitkeep
+data/logs/*
+!data/logs/.gitkeep

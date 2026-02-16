@@ -1,0 +1,68 @@
+# =============================================================================
+# Molbot - Application Settings
+# =============================================================================
+# This is the main configuration file for Molbot.
+# You can override any value with environment variables.
+# =============================================================================
+
+# Agent Configuration
+agent:
+  name: "Molbot"
+  version: "1.0.0"
+  max_context_messages: 20
+  max_tool_calls: 10
+  response_timeout: 60
+
+# LLM Configuration
+llm:
+  provider: "anthropic"  # or "openai"
+  model: "claude-3-5-sonnet-20241022"
+  temperature: 0.7
+  max_tokens: 4096
+
+# Memory Configuration
+memory:
+  memory_dir: "./memory"
+  short_term_ttl: 3600  # 1 hour
+  working_memory_auto_save: true
+  daily_log_retention_days: 30
+
+# RAG Configuration
+rag:
+  embedding_model: "text-embedding-3-small"
+  chroma_persist_dir: "./data/vector_db"
+  index_batch_size: 100
+  index_interval_minutes: 5
+  max_messages_per_channel: 200
+  similarity_threshold: 0.7
+  top_k_results: 10
+
+# Scheduler Configuration
+scheduler:
+  heartbeat_interval_seconds: 60
+  max_concurrent_jobs: 10
+  timezone: "UTC"
+
+# MCP Servers Configuration
+mcp_servers:
+  whatsapp:
+    enabled: true
+    port: 8001
+    host: "127.0.0.1"
+    session_name: "molbot_session"
+    headless: true
+    data_dir: "./data/whatsapp"
+  
+  github:
+    enabled: true
+    port: 8002
+    host: "127.0.0.1"
+  
+  notion:
+    enabled: true
+    port: 8003
+    host: "127.0.0.1"
+
+# Global Settings
+debug: false
+log_level: "INFO"

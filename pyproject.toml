@@ -1,0 +1,334 @@
+# =============================================================================
+# Molbot - Python Project Configuration
+# =============================================================================
+# This file defines the project metadata, dependencies, and tool configurations
+# using the modern PEP 621 standard (pyproject.toml).
+#
+# WHY PYPROJECT.TOML?
+# -------------------
+# This is the modern Python standard (PEP 621, PEP 518) that replaces setup.py
+# and setup.cfg. Benefits:
+# - Single source of truth for project metadata
+# - Standardized format (TOML)
+# - Better integration with build tools
+# - Tool configurations in one place
+# =============================================================================
+
+[build-system]
+# Build system requirements - these are needed to build/install the package
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# -----------------------------------------------------------------------------
+# Project Metadata
+# -----------------------------------------------------------------------------
+name = "molbot"
+version = "1.0.0"
+description = "AI-powered WhatsApp assistant with agent-based architecture"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+
+# Authors and maintainers
+authors = [
+    {name = "Molbot Team", email = "team@molbot.ai"},
+]
+maintainers = [
+    {name = "Molbot Team", email = "team@molbot.ai"},
+]
+
+# Classifiers help users find the project on PyPI
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Keywords for searchability
+keywords = [
+    "whatsapp",
+    "assistant",
+    "ai",
+    "agent",
+    "mcp",
+    "rag",
+    "automation",
+    "github",
+    "notion",
+]
+
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+# Core dependencies - installed automatically with the package
+dependencies = [
+    # Web Framework & API
+    "fastapi>=0.109.0",           # Modern, fast web framework for APIs
+    "uvicorn[standard]>=0.27.0",  # ASGI server for FastAPI
+    "pydantic>=2.0.0",            # Data validation using Python type hints
+    "pydantic-settings>=2.1.0",   # Settings management using Pydantic
+    
+    # AI / LLM
+    "anthropic>=0.18.0",          # Anthropic Claude API client
+    "openai>=1.0.0",              # OpenAI API client
+    
+    # MCP (Model Context Protocol)
+    "fastmcp>=0.4.0",             # FastMCP server implementation
+    "mcp>=1.0.0",                 # Model Context Protocol SDK
+    
+    # Vector DB & Embeddings (RAG)
+    "chromadb>=0.4.0",            # Vector database for RAG
+    "sentence-transformers>=2.2.0",  # For local embeddings (fallback)
+    "tiktoken>=0.5.0",            # Token counting for OpenAI models
+    
+    # WhatsApp Integration
+    "playwright>=1.40.0",         # Browser automation for WhatsApp Web
+    
+    # GitHub Integration
+    "PyGithub>=2.1.0",            # GitHub API wrapper
+    
+    # Notion Integration
+    "notion-client>=2.2.0",       # Official Notion API client
+    
+    # Scheduling
+    "apscheduler>=3.10.0",        # Advanced Python Scheduler
+    "croniter>=2.0.0",            # Cron expression parser
+    
+    # Data Processing
+    "pandas>=2.0.0",              # Data manipulation
+    "numpy>=1.24.0",              # Numerical computing
+    
+    # Utilities
+    "python-dotenv>=1.0.0",       # Load environment variables from .env
+    "pyyaml>=6.0.0",              # YAML parsing
+    "aiofiles>=23.0.0",           # Async file operations
+    "httpx>=0.26.0",              # Modern HTTP client
+    "tenacity>=8.2.0",            # Retry logic
+    "python-dateutil>=2.8.0",     # Date/time utilities
+    "pytz>=2024.1",               # Timezone handling
+    
+    # Logging & Monitoring
+    "structlog>=24.1.0",          # Structured logging
+    "rich>=13.0.0",               # Rich text and beautiful formatting
+    
+    # Security
+    "cryptography>=42.0.0",       # Cryptographic recipes
+]
+
+# -----------------------------------------------------------------------------
+# Optional Dependencies (Extras)
+# -----------------------------------------------------------------------------
+# Install with: pip install molbot[dev] or pip install molbot[test]
+[project.optional-dependencies]
+# Development dependencies
+dev = [
+    # Code Quality
+    "black>=24.0.0",              # Code formatter
+    "ruff>=0.2.0",                # Fast Python linter
+    "mypy>=1.8.0",                # Static type checker
+    "pre-commit>=3.6.0",          # Git hooks framework
+    
+    # Testing
+    "pytest>=8.0.0",              # Testing framework
+    "pytest-asyncio>=0.23.0",     # Async test support
+    "pytest-cov>=4.1.0",          # Coverage reporting
+    "pytest-mock>=3.12.0",        # Mocking utilities
+    "factory-boy>=3.3.0",         # Test data generation
+    
+    # Debugging
+    "ipdb>=0.13.0",               # IPython debugger
+    "ipython>=8.20.0",            # Enhanced Python shell
+]
+
+# Testing dependencies only
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "factory-boy>=3.3.0",
+    "responses>=0.24.0",          # Mock HTTP responses
+    "respx>=0.20.0",              # Mock HTTPX responses
+]
+
+# Documentation
+docs = [
+    "mkdocs>=1.5.0",              # Documentation generator
+    "mkdocs-material>=9.5.0",     # Material theme for MkDocs
+    "mkdocstrings[python]>=0.24.0",  # API documentation
+]
+
+# All extras
+all = [
+    "molbot[dev,test,docs]"
+]
+
+# -----------------------------------------------------------------------------
+# Project URLs
+# -----------------------------------------------------------------------------
+[project.urls]
+Homepage = "https://github.com/yourorg/molbot"
+Documentation = "https://molbot.readthedocs.io"
+Repository = "https://github.com/yourorg/molbot.git"
+Issues = "https://github.com/yourorg/molbot/issues"
+Changelog = "https://github.com/yourorg/molbot/blob/main/CHANGELOG.md"
+
+# -----------------------------------------------------------------------------
+# Entry Points (CLI Commands)
+# -----------------------------------------------------------------------------
+[project.scripts]
+# These create command-line commands when the package is installed
+molbot = "main:main"
+molbot-whatsapp = "src.mcp_servers.whatsapp.server:main"
+molbot-github = "src.mcp_servers.github.server:main"
+molbot-notion = "src.mcp_servers.notion.server:main"
+
+# =============================================================================
+# Tool Configurations
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Black - Code Formatter
+# -----------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# -----------------------------------------------------------------------------
+# Ruff - Fast Python Linter
+# -----------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "D",   # pydocstyle
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "D100",  # Missing docstring in public module
+    "D104",  # Missing docstring in public package
+    "D107",  # Missing docstring in __init__
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "S"]  # Don't require docstrings in tests
+"examples/*" = ["D"]    # Don't require docstrings in examples
+
+# -----------------------------------------------------------------------------
+# Mypy - Static Type Checker
+# -----------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = [
+    "chromadb.*",
+    "github.*",
+    "notion_client.*",
+]
+ignore_missing_imports = true
+
+# -----------------------------------------------------------------------------
+# Pytest - Testing Framework
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--disable-warnings",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+asyncio_mode = "auto"
+
+# -----------------------------------------------------------------------------
+# Coverage - Test Coverage
+# -----------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+show_missing = true
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+# =============================================================================
+# Hatch Build Configuration
+# =============================================================================
+[tool.hatch.version]
+path = "src/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.metadata]
+allow-direct-references = true

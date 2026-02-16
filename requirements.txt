@@ -1,0 +1,96 @@
+# =============================================================================
+# Molbot - Python Dependencies
+# =============================================================================
+# This file lists all Python packages required to run the application.
+# 
+# INSTALLATION:
+#   pip install -r requirements.txt
+#
+# For development with all extras:
+#   pip install -r requirements.txt -r requirements-dev.txt
+# =============================================================================
+
+# =============================================================================
+# WEB FRAMEWORK & API
+# =============================================================================
+fastapi>=0.109.0              # Modern, fast web framework for building APIs
+uvicorn[standard]>=0.27.0     # ASGI server with WebSocket support
+pydantic>=2.0.0               # Data validation using Python type hints
+pydantic-settings>=2.1.0      # Settings management using Pydantic
+
+# =============================================================================
+# AI / LLM INTEGRATION
+# =============================================================================
+anthropic>=0.18.0             # Anthropic Claude API client
+openai>=1.0.0                 # OpenAI API client (GPT-4, embeddings)
+
+# =============================================================================
+# MCP (MODEL CONTEXT PROTOCOL)
+# =============================================================================
+# MCP is a protocol for integrating AI systems with external tools/data sources
+fastmcp>=0.4.0                # FastMCP server implementation
+mcp>=1.0.0                    # Model Context Protocol SDK
+
+# =============================================================================
+# VECTOR DATABASE & EMBEDDINGS (RAG SYSTEM)
+# =============================================================================
+chromadb>=0.4.0               # Vector database for semantic search
+sentence-transformers>=2.2.0  # Local embeddings (fallback option)
+tiktoken>=0.5.0               # Token counting for OpenAI models
+
+# =============================================================================
+# WHATSAPP INTEGRATION
+# =============================================================================
+playwright>=1.40.0            # Browser automation for WhatsApp Web
+
+# =============================================================================
+# GITHUB INTEGRATION
+# =============================================================================
+PyGithub>=2.1.0               # Python wrapper for GitHub API
+
+# =============================================================================
+# NOTION INTEGRATION
+# =============================================================================
+notion-client>=2.2.0          # Official Notion API client
+
+# =============================================================================
+# SCHEDULING & TASK QUEUE
+# =============================================================================
+apscheduler>=3.10.0           # Advanced Python Scheduler (cron-like)
+croniter>=2.0.0               # Cron expression parser
+
+# =============================================================================
+# DATA PROCESSING
+# =============================================================================
+pandas>=2.0.0                 # Data manipulation and analysis
+numpy>=1.24.0                 # Numerical computing
+
+# =============================================================================
+# ASYNC & HTTP UTILITIES
+# =============================================================================
+aiofiles>=23.0.0              # Async file operations
+httpx>=0.26.0                 # Modern async HTTP client
+tenacity>=8.2.0               # Retry logic with decorators
+
+# =============================================================================
+# DATE/TIME UTILITIES
+# =============================================================================
+python-dateutil>=2.8.0        # Date/time parsing and manipulation
+pytz>=2024.1                  # Timezone database
+
+# =============================================================================
+# CONFIGURATION & ENVIRONMENT
+# =============================================================================
+python-dotenv>=1.0.0          # Load environment variables from .env files
+pyyaml>=6.0.0                 # YAML parsing for configuration files
+
+# =============================================================================
+# LOGGING & MONITORING
+# =============================================================================
+structlog>=24.1.0             # Structured logging with context
+rich>=13.0.0                  # Rich text and beautiful formatting in terminal
+
+# =============================================================================
+# SECURITY
+# =============================================================================
+cryptography>=42.0.0          # Cryptographic recipes and primitives
